@@ -1,0 +1,66 @@
+{
+  "id": "unmoderated-usability",
+  "name": "Unmoderated Usability Study",
+  "description": "Remote, async usability testing via platforms like Maze or UserTesting. Fast and scalable — covers study design, prototype prep, task analysis, and a findings report.",
+  "version": "1.0",
+  "group": "research",
+  "totalBaselineDays": 11,
+  "activities": [
+    {
+      "id": "uu-01",
+      "name": "Study Design & Task Writing",
+      "category": "research",
+      "priority": "critical",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uu-02",
+      "name": "Prototype Preparation",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uu-03",
+      "name": "Platform Setup & Screener",
+      "category": "research",
+      "priority": "medium",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uu-04",
+      "name": "Participant Launch & Collection",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uu-05",
+      "name": "Quantitative Results Analysis",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uu-06",
+      "name": "Qualitative Clip Review",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uu-07",
+      "name": "Findings Report & Recommendations",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    }
+  ]
+}

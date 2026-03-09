@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UX Estimation Copilot</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:       #6264A7;
+      --brand-light: #E8E8F0;
+      --healthy:     #107C10;
+      --healthy-bg:  #DFF6DD;
+      --moderate:    #D83B01;
+      --moderate-bg: #FDE7D9;
+      --severe:      #A4262C;
+      --severe-bg:   #FDE7E9;
+      --text:        #201F1E;
+      --muted:       #605E5C;
+      --border:      #D2D0CE;
+      --surface:     #FAF9F8;
+      --white:       #FFFFFF;
+      --radius:      6px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      min-height: 100vh;
+    }
+
+    /* ── Header ─────────────────────────────────────── */
+    header {
+      background: var(--brand);
+      color: var(--white);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { font-size: 17px; font-weight: 600; letter-spacing: .2px; }
+    header span { font-size: 12px; opacity: .75; }
+
+    /* ── Layout ─────────────────────────────────────── */
+    .layout {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 0;
+      min-height: calc(100vh - 52px);
+    }
+
+    /* ── Sidebar ────────────────────────────────────── */
+    .sidebar {
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color .15s;
+    }
+    select:focus, input:focus { border-color: var(--brand); }
+
+    .template-desc {
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 32px;
+      line-height: 1.5;
+    }
+
+    /* ── Section divider ─────────────────────────────── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .section-header h3 {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .section-header span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 400;
+      text-transform: none;
+    }
+
+    /* ── Activity overrides table (built-in) ─────────── */
+    .activity-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .activity-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 4px 6px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .activity-table td {
+      padding: 5px 6px;
+      border-bottom: 1px solid #F3F2F1;
+      vertical-align: middle;
+    }
+    .activity-table tr:last-child td { border-bottom: none; }
+
+    .activity-name { font-weight: 500; }
+    .activity-cat  { font-size: 11px; color: var(--muted); }
+
+    .mult-input {
+      width: 54px !important;
+      padding: 3px 6px !important;
+      font-size: 13px;
+      text-align: center;
+    }
+    .adj-days {
+      font-weight: 600;
+      text-align: right;
+      min-width: 36px;
+    }
+
+    /* ── Custom template builder ─────────────────────── */
+    .custom-fields { display: flex; flex-direction: column; gap: 12px; }
+
+    .custom-act-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .custom-act-table th {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      padding: 4px 4px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .custom-act-table td {
+      padding: 4px 3px;
+      border-bottom: 1px solid #F3F2F1;
+      vertical-align: middle;
+    }
+    .custom-act-table tr:last-child td { border-bottom: none; }
+
+    .custom-act-table input[type="text"],
+    .custom-act-table input[type="number"],
+    .custom-act-table select {
+      padding: 4px 5px;
+      font-size: 12px;
+    }
+    .custom-act-table input[type="text"]   { width: 100%; min-width: 80px; }
+    .custom-act-table input[type="number"] { width: 48px; text-align: center; }
+    .custom-act-table select               { width: 100%; }
+
+    .custom-act-table .c-adj { font-weight: 600; text-align: right; min-width: 32px; font-size: 12px; }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 2px 4px;
+      border-radius: 3px;
+      line-height: 1;
+    }
+    .del-btn:hover { color: var(--severe); background: var(--severe-bg); }
+
+    .add-activity-btn {
+      width: 100%;
+      padding: 7px;
+      background: var(--brand-light);
+      color: var(--brand);
+      border: 1px dashed var(--brand);
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+      margin-top: 8px;
+    }
+    .add-activity-btn:hover { background: #d8d9ef; }
+
+    /* ── Priority dots ───────────────────────────────── */
+    .dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .dot-critical { background: #A4262C; }
+    .dot-high     { background: #D83B01; }
+    .dot-medium   { background: #C19C00; }
+    .dot-low      { background: var(--muted); }
+
+    /* ── Run button ─────────────────────────────────── */
+    .run-btn {
+      width: 100%;
+      padding: 10px;
+      background: var(--brand);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s, opacity .15s;
+    }
+    .run-btn:hover  { background: #4F5196; }
+    .run-btn:active { opacity: .85; }
+    .run-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* ── Main panel ─────────────────────────────────── */
+    .main {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      overflow-y: auto;
+    }
+
+    .placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 100%;
+      color: var(--muted);
+      text-align: center;
+    }
+    .placeholder-icon { font-size: 48px; }
+    .placeholder h2   { font-size: 18px; font-weight: 600; color: var(--text); }
+    .placeholder p    { max-width: 340px; line-height: 1.6; }
+
+    /* ── Compression banner ─────────────────────────── */
+    .compression-banner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border-left: 5px solid;
+    }
+    .compression-banner.healthy  { background: var(--healthy-bg);  border-color: var(--healthy);  }
+    .compression-banner.moderate { background: var(--moderate-bg); border-color: var(--moderate); }
+    .compression-banner.severe   { background: var(--severe-bg);   border-color: var(--severe);   }
+
+    .banner-ratio { font-size: 36px; font-weight: 700; line-height: 1; }
+    .healthy  .banner-ratio { color: var(--healthy);  }
+    .moderate .banner-ratio { color: var(--moderate); }
+    .severe   .banner-ratio { color: var(--severe);   }
+
+    .banner-info { flex: 1; }
+    .banner-info strong { display: block; font-size: 16px; margin-bottom: 2px; }
+    .banner-info p { font-size: 13px; color: var(--muted); }
+
+    .banner-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 20px; font-weight: 700; }
+    .stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+
+    /* ── Card ────────────────────────────────────────── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card-title {
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .card-body { padding: 16px; }
+
+    /* ── Results table ──────────────────────────────── */
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .results-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 4px 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .results-table td {
+      padding: 8px;
+      border-bottom: 1px solid #F3F2F1;
+      vertical-align: middle;
+    }
+    .results-table tr:last-child td { border-bottom: none; }
+    .results-table .num { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* ── Scenarios ───────────────────────────────────── */
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .scenario-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .scenario-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .scenario-card .s-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+    .scenario-card .s-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .scenario-card .s-row span:first-child { color: var(--muted); }
+    .scenario-card .s-row span:last-child  { font-weight: 600; }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .risk-healthy  { background: var(--healthy-bg);  color: var(--healthy);  }
+    .risk-moderate { background: var(--moderate-bg); color: var(--moderate); }
+    .risk-severe   { background: var(--severe-bg);   color: var(--severe);   }
+
+    /* ── Adjustments ─────────────────────────────────── */
+    .adjustment-item {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: start;
+    }
+    .adjustment-item:last-child { margin-bottom: 0; }
+    .adjustment-item.resolves { border-color: var(--healthy); background: var(--healthy-bg); }
+
+    .adj-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .adj-header h4 { font-size: 14px; font-weight: 600; }
+    .adj-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    .adj-stats { text-align: right; white-space: nowrap; }
+    .adj-days-saved { font-size: 18px; font-weight: 700; color: var(--healthy); }
+    .adj-new-total  { font-size: 12px; color: var(--muted); }
+
+    /* ── Misc ────────────────────────────────────────── */
+    .recommendation { font-size: 14px; line-height: 1.7; color: var(--text); }
+
+    .error-msg {
+      padding: 12px 16px;
+      background: var(--severe-bg);
+      border: 1px solid var(--severe);
+      border-radius: var(--radius);
+      color: var(--severe);
+      font-size: 13px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin .6s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>UX Estimation Copilot</h1>
+    <span>Sprint planning · Compression analysis · Scope adjustment</span>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- ── Sidebar ──────────────────────────────────── -->
+  <aside class="sidebar">
+
+    <div class="field-group">
+      <label>Template</label>
+      <select id="templateSelect">
+        <option value="">Loading templates…</option>
+      </select>
+      <p class="template-desc" id="templateDesc"></p>
+    </div>
+
+    <div class="field-group">
+      <label>Sprint Name <span style="font-weight:400;text-transform:none">(optional)</span></label>
+      <input type="text" id="sprintName" placeholder="e.g. Sprint 24" />
+    </div>
+
+    <div class="field-group">
+      <label>Available Sprint Days</label>
+      <input type="number" id="sprintDays" min="1" max="30" value="10" step="0.5" />
+    </div>
+
+    <!-- Built-in: multiplier overrides -->
+    <div class="hidden" id="activitiesSection">
+      <div class="section-header">
+        <h3>Activity Multipliers</h3>
+        <span>edit to override</span>
+      </div>
+      <table class="activity-table">
+        <thead>
+          <tr>
+            <th>Activity</th>
+            <th style="text-align:center">×</th>
+            <th style="text-align:right">Days</th>
+          </tr>
+        </thead>
+        <tbody id="activityRows"></tbody>
+      </table>
+    </div>
+
+    <!-- Custom: full template builder -->
+    <div class="hidden" id="customSection">
+      <div class="custom-fields">
+        <div class="field-group">
+          <label>Template Name</label>
+          <input type="text" id="customName" placeholder="e.g. My Custom Sprint" />
+        </div>
+        <div class="field-group">
+          <label>Description <span style="font-weight:400;text-transform:none">(optional)</span></label>
+          <input type="text" id="customDesc" placeholder="What does this sprint cover?" />
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="section-header">
+          <h3>Activities</h3>
+          <span id="customTotal">0.0d total</span>
+        </div>
+        <table class="custom-act-table">
+          <thead>
+            <tr>
+              <th style="min-width:80px">Activity</th>
+              <th>Cat.</th>
+              <th>Pri.</th>
+              <th>Base</th>
+              <th>×</th>
+              <th style="text-align:right">Days</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="customRows"></tbody>
+        </table>
+        <button class="add-activity-btn" id="addActivityBtn">+ Add Activity</button>
+      </div>
+    </div>
+
+    <button class="run-btn" id="runBtn" disabled>Run Estimation</button>
+
+  </aside>
+
+  <!-- ── Main ─────────────────────────────────────── -->
+  <main class="main" id="mainPanel">
+
+    <div class="placeholder" id="placeholder">
+      <div class="placeholder-icon">📊</div>
+      <h2>Ready to estimate</h2>
+      <p>Select a template or build a custom one, set your sprint capacity, then click <strong>Run Estimation</strong> to see compression analysis, scenarios, and adjustment options.</p>
+    </div>
+
+    <div class="hidden" id="results">
+      <!-- Compression banner -->
+      <div class="compression-banner" id="compressionBanner">
+        <div class="banner-ratio" id="bannerRatio"></div>
+        <div class="banner-info">
+          <strong id="bannerRiskLabel"></strong>
+          <p id="bannerMessage"></p>
+        </div>
+        <div class="banner-stats">
+          <div><div class="stat-val" id="statUXDays"></div><div class="stat-lbl">UX Days</div></div>
+          <div><div class="stat-val" id="statSprintDays"></div><div class="stat-lbl">Sprint Days</div></div>
+          <div><div class="stat-val" id="statTemplate"></div><div class="stat-lbl">Template</div></div>
+        </div>
+      </div>
+
+      <!-- Activity breakdown -->
+      <div class="card">
+        <div class="card-title">Activity Breakdown</div>
+        <div class="card-body" style="padding:0">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th class="num">Baseline</th>
+                <th class="num">Multiplier</th>
+                <th class="num">Adjusted</th>
+              </tr>
+            </thead>
+            <tbody id="activityBreakdown"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Scenarios -->
+      <div class="card">
+        <div class="card-title">Scenarios</div>
+        <div class="card-body">
+          <div class="scenarios-grid" id="scenariosGrid"></div>
+        </div>
+      </div>
+
+      <!-- Adjustments -->
+      <div class="card hidden" id="adjustmentsCard">
+        <div class="card-title">Scope Adjustment Options</div>
+        <div class="card-body" id="adjustmentsBody"></div>
+      </div>
+
+      <!-- Recommendation -->
+      <div class="card">
+        <div class="card-title">Recommendation</div>
+        <div class="card-body">
+          <p class="recommendation" id="recommendation"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="error-msg hidden" id="errorMsg"></div>
+  </main>
+</div>
+
+<script>
+  // ── State ──────────────────────────────────────────
+  let templates       = [];
+  let currentActivities = [];
+  let isCustom        = false;
+  let customActCounter = 0;
+
+  // ── DOM refs ───────────────────────────────────────
+  const templateSelect    = document.getElementById('templateSelect');
+  const templateDesc      = document.getElementById('templateDesc');
+  const sprintNameInput   = document.getElementById('sprintName');
+  const sprintDaysInput   = document.getElementById('sprintDays');
+  const activitiesSection = document.getElementById('activitiesSection');
+  const activityRows      = document.getElementById('activityRows');
+  const customSection     = document.getElementById('customSection');
+  const customRows        = document.getElementById('customRows');
+  const customTotal       = document.getElementById('customTotal');
+  const runBtn            = document.getElementById('runBtn');
+  const placeholder       = document.getElementById('placeholder');
+  const results           = document.getElementById('results');
+  const errorMsg          = document.getElementById('errorMsg');
+
+  // ── Helpers ────────────────────────────────────────
+  function fmt(n) { return Number(n).toFixed(1); }
+
+  function riskClass(level) {
+    return level === 'healthy' ? 'healthy' : level === 'moderate' ? 'moderate' : 'severe';
+  }
+  function riskFromRatio(r) {
+    return r < 1.0 ? 'healthy' : r <= 1.2 ? 'moderate' : 'severe';
+  }
+  function riskLabel(level) {
+    return level === 'healthy' ? 'Healthy ✓' : level === 'moderate' ? 'Moderate ⚠' : 'Severe ✕';
+  }
+  function priorityDot(p) {
+    return `<span class="dot dot-${p}"></span>`;
+  }
+
+  // ── Load & group templates ─────────────────────────
+  async function loadTemplates() {
+    try {
+      const res  = await fetch('/api/templates');
+      const data = await res.json();
+      templates  = data.templates;
+
+      const groups = { design: [], research: [] };
+      templates.forEach(t => {
+        const g = t.group === 'research' ? 'research' : 'design';
+        groups[g].push(t);
+      });
+
+      templateSelect.innerHTML = '<option value="">Select a template…</option>';
+
+      const groupLabels = { design: 'UX Design', research: 'UX Research' };
+      ['design', 'research'].forEach(g => {
+        if (!groups[g].length) return;
+        const og = document.createElement('optgroup');
+        og.label = groupLabels[g];
+        groups[g].forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t.id;
+          opt.textContent = `${t.name}  (${t.totalBaselineDays}d)`;
+          og.appendChild(opt);
+        });
+        templateSelect.appendChild(og);
+      });
+
+      // Custom option
+      const divider = document.createElement('optgroup');
+      divider.label = 'Custom';
+      const customOpt = document.createElement('option');
+      customOpt.value = '__custom__';
+      customOpt.textContent = '+ Build custom template…';
+      divider.appendChild(customOpt);
+      templateSelect.appendChild(divider);
+
+    } catch (e) {
+      templateSelect.innerHTML = '<option>Failed to load templates</option>';
+    }
+  }
+
+  // ── Template selection ─────────────────────────────
+  templateSelect.addEventListener('change', () => {
+    const id = templateSelect.value;
+
+    // Reset
+    activitiesSection.classList.add('hidden');
+    customSection.classList.add('hidden');
+    runBtn.disabled = true;
+    isCustom = false;
+
+    if (!id) {
+      templateDesc.textContent = '';
+      return;
+    }
+
+    if (id === '__custom__') {
+      isCustom = true;
+      templateDesc.textContent = 'Define your own activities and baselines.';
+      customSection.classList.remove('hidden');
+      if (customRows.rows.length === 0) addCustomRow(); // start with one row
+      updateCustomTotal();
+      runBtn.disabled = false;
+      return;
+    }
+
+    const t = templates.find(x => x.id === id);
+    if (!t) return;
+
+    templateDesc.textContent = t.description;
+    currentActivities = t.activities.map(a => ({ ...a }));
+    renderActivityInputs();
+    activitiesSection.classList.remove('hidden');
+    runBtn.disabled = false;
+  });
+
+  // ── Built-in: multiplier override table ───────────
+  function renderActivityInputs() {
+    activityRows.innerHTML = '';
+    currentActivities.forEach((act, i) => {
+      const adj = (act.baselineDays * act.multiplier).toFixed(1);
+      const tr  = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          ${priorityDot(act.priority)}
+          <span class="activity-name">${act.name}</span>
+          <div class="activity-cat">${act.category}</div>
+        </td>
+        <td style="text-align:center">
+          <input class="mult-input" type="number" min="0.1" max="5" step="0.1"
+            value="${act.multiplier}" data-idx="${i}" />
+        </td>
+        <td class="adj-days" id="adjDays-${i}">${adj}</td>
+      `;
+      activityRows.appendChild(tr);
+    });
+
+    activityRows.querySelectorAll('.mult-input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const idx = parseInt(inp.dataset.idx);
+        const val = parseFloat(inp.value);
+        if (isNaN(val) || val <= 0) return;
+        currentActivities[idx].multiplier = val;
+        document.getElementById(`adjDays-${idx}`).textContent =
+          (currentActivities[idx].baselineDays * val).toFixed(1);
+      });
+    });
+  }
+
+  // ── Custom template builder ────────────────────────
+  const CATS = ['design', 'research', 'validation', 'handoff'];
+  const PRIS = ['critical', 'high', 'medium', 'low'];
+
+  function catSelect(selected) {
+    return `<select class="c-cat">${CATS.map(c =>
+      `<option value="${c}" ${c === selected ? 'selected' : ''}>${c}</option>`
+    ).join('')}</select>`;
+  }
+  function priSelect(selected) {
+    return `<select class="c-pri">${PRIS.map(p =>
+      `<option value="${p}" ${p === selected ? 'selected' : ''}>${p}</option>`
+    ).join('')}</select>`;
+  }
+
+  function addCustomRow(name = '', cat = 'design', pri = 'high', base = 1, mult = 1.0) {
+    const id  = `cact-${++customActCounter}`;
+    const adj = (base * mult).toFixed(1);
+    const tr  = document.createElement('tr');
+    tr.dataset.id = id;
+    tr.innerHTML = `
+      <td><input type="text" class="c-name" placeholder="Activity name" value="${name}" /></td>
+      <td>${catSelect(cat)}</td>
+      <td>${priSelect(pri)}</td>
+      <td><input type="number" class="c-base" min="0.1" max="20" step="0.5" value="${base}" /></td>
+      <td><input type="number" class="c-mult" min="0.1" max="5"  step="0.1" value="${mult}" /></td>
+      <td class="c-adj">${adj}d</td>
+      <td><button class="del-btn" title="Remove">✕</button></td>
+    `;
+    customRows.appendChild(tr);
+
+    // Live adj days update
+    const baseInp = tr.querySelector('.c-base');
+    const multInp = tr.querySelector('.c-mult');
+    const adjCell = tr.querySelector('.c-adj');
+    function recalc() {
+      const b = parseFloat(baseInp.value) || 0;
+      const m = parseFloat(multInp.value) || 0;
+      adjCell.textContent = (b * m).toFixed(1) + 'd';
+      updateCustomTotal();
+    }
+    baseInp.addEventListener('input', recalc);
+    multInp.addEventListener('input', recalc);
+
+    tr.querySelector('.del-btn').addEventListener('click', () => {
+      tr.remove();
+      updateCustomTotal();
+      if (customRows.rows.length === 0) runBtn.disabled = true;
+    });
+
+    updateCustomTotal();
+    runBtn.disabled = false;
+  }
+
+  document.getElementById('addActivityBtn').addEventListener('click', () => addCustomRow());
+
+  function updateCustomTotal() {
+    let total = 0;
+    customRows.querySelectorAll('tr').forEach(tr => {
+      const b = parseFloat(tr.querySelector('.c-base')?.value) || 0;
+      const m = parseFloat(tr.querySelector('.c-mult')?.value) || 0;
+      total += b * m;
+    });
+    customTotal.textContent = fmt(total) + 'd total';
+  }
+
+  function buildCustomTemplate() {
+    const name    = document.getElementById('customName').value.trim() || 'Custom Template';
+    const desc    = document.getElementById('customDesc').value.trim() || '';
+    const activities = [];
+    customRows.querySelectorAll('tr').forEach((tr, i) => {
+      const actName = tr.querySelector('.c-name').value.trim() || `Activity ${i + 1}`;
+      const cat     = tr.querySelector('.c-cat').value;
+      const pri     = tr.querySelector('.c-pri').value;
+      const base    = parseFloat(tr.querySelector('.c-base').value) || 1;
+      const mult    = parseFloat(tr.querySelector('.c-mult').value) || 1;
+      activities.push({
+        id: `custom-${i + 1}`,
+        name: actName,
+        category: cat,
+        priority: pri,
+        baselineDays: base,
+        multiplier: mult,
+      });
+    });
+    const totalBaselineDays = activities.reduce((s, a) => s + a.baselineDays, 0);
+    return {
+      id: 'custom',
+      name,
+      description: desc,
+      version: '1.0',
+      group: 'custom',
+      totalBaselineDays,
+      activities,
+    };
+  }
+
+  // ── Run estimation ─────────────────────────────────
+  runBtn.addEventListener('click', runEstimation);
+
+  async function runEstimation() {
+    const availableSprintDays = parseFloat(sprintDaysInput.value);
+    const sprintName          = sprintNameInput.value.trim() || undefined;
+
+    if (isNaN(availableSprintDays) || availableSprintDays <= 0) return;
+
+    let body;
+    let displayName;
+
+    if (isCustom) {
+      const tpl = buildCustomTemplate();
+      if (!tpl.activities.length) { showError('Add at least one activity.'); return; }
+      body        = { template: tpl, availableSprintDays, sprintName };
+      displayName = tpl.name;
+    } else {
+      const templateId = templateSelect.value;
+      if (!templateId) return;
+
+      // Build multiplier overrides (only changed ones)
+      const original = templates.find(t => t.id === templateId).activities;
+      const multiplierOverrides = {};
+      currentActivities.forEach((act, i) => {
+        if (Math.abs(act.multiplier - original[i].multiplier) > 0.001) {
+          multiplierOverrides[act.id] = act.multiplier;
+        }
+      });
+      body        = { templateId, availableSprintDays, sprintName,
+                      multiplierOverrides: Object.keys(multiplierOverrides).length ? multiplierOverrides : undefined };
+      displayName = templates.find(t => t.id === templateId)?.name ?? templateId;
+    }
+
+    // Loading state
+    runBtn.disabled = true;
+    runBtn.innerHTML = '<span class="spinner"></span>Estimating…';
+    hideError();
+
+    try {
+      const res  = await fetch('/api/estimate', {
+        method : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body   : JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Estimation failed');
+      renderResults(data, displayName);
+    } catch (e) {
+      showError(e.message);
+    } finally {
+      runBtn.disabled = false;
+      runBtn.textContent = 'Run Estimation';
+    }
+  }
+
+  // ── Render results ─────────────────────────────────
+  function renderResults(data, displayName) {
+    const { estimate, compression, scenarios, adjustments, summary } = data;
+
+    placeholder.classList.add('hidden');
+    results.classList.remove('hidden');
+
+    // ─ Banner
+    const banner = document.getElementById('compressionBanner');
+    banner.className = `compression-banner ${riskClass(compression.riskLevel)}`;
+    document.getElementById('bannerRatio').textContent     = fmt(compression.compressionRatio);
+    document.getElementById('bannerRiskLabel').textContent = riskLabel(compression.riskLevel);
+    document.getElementById('bannerMessage').textContent   = compression.message;
+    document.getElementById('statUXDays').textContent      = fmt(compression.totalUXDays) + 'd';
+    document.getElementById('statSprintDays').textContent  = fmt(compression.availableSprintDays) + 'd';
+    document.getElementById('statTemplate').textContent    = displayName.split(' ').slice(0, 2).join(' ');
+
+    // ─ Activity breakdown
+    const tbody = document.getElementById('activityBreakdown');
+    tbody.innerHTML = '';
+    estimate.activities.forEach(act => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${act.name}</td>
+          <td><span style="font-size:11px;color:var(--muted)">${act.category}</span></td>
+          <td>${priorityDot(act.priority)}<span style="font-size:12px">${act.priority}</span></td>
+          <td class="num">${fmt(act.baselineDays)}d</td>
+          <td class="num">${act.multiplier}×</td>
+          <td class="num">${fmt(act.adjustedDays)}d</td>
+        </tr>`;
+    });
+    tbody.innerHTML += `
+      <tr style="background:var(--surface)">
+        <td colspan="5" style="font-weight:600;text-align:right;padding-right:12px">Total</td>
+        <td class="num" style="font-weight:700;font-size:15px">${fmt(estimate.totalDays)}d</td>
+      </tr>`;
+
+    // ─ Scenarios
+    const grid = document.getElementById('scenariosGrid');
+    grid.innerHTML = '';
+    scenarios.forEach(s => {
+      const rc = riskClass(s.riskLevel);
+      grid.innerHTML += `
+        <div class="scenario-card">
+          <h4>${s.name}</h4>
+          <p class="s-desc">${s.description}</p>
+          <div class="s-row"><span>Total days</span><span>${fmt(s.totalDays)}d</span></div>
+          <div class="s-row"><span>Ratio</span><span>${fmt(s.compressionRatio)}</span></div>
+          <div class="s-row"><span>Risk</span><span><span class="risk-badge risk-${rc}">${riskLabel(s.riskLevel)}</span></span></div>
+        </div>`;
+    });
+
+    // ─ Adjustments
+    const adjCard = document.getElementById('adjustmentsCard');
+    const adjBody = document.getElementById('adjustmentsBody');
+    if (adjustments && adjustments.length > 0) {
+      adjBody.innerHTML = '';
+      adjustments.forEach(a => {
+        const resolves = a.resolvesSeverity;
+        const rc = riskClass(riskFromRatio(a.compressionRatio));
+        adjBody.innerHTML += `
+          <div class="adjustment-item ${resolves ? 'resolves' : ''}">
+            <div>
+              <div class="adj-header">
+                ${resolves ? '<span style="color:var(--healthy);font-size:16px">✓</span>' : ''}
+                <h4>${a.strategy}</h4>
+              </div>
+              <p class="adj-desc">${a.description}</p>
+              <div style="margin-top:8px;font-size:12px;color:var(--muted)">
+                Ratio → <strong>${fmt(a.compressionRatio)}</strong>
+                &nbsp;·&nbsp;
+                <span class="risk-badge risk-${rc}">${riskLabel(riskFromRatio(a.compressionRatio))}</span>
+              </div>
+            </div>
+            <div class="adj-stats">
+              <div class="adj-days-saved">−${fmt(a.daysRecovered)}d</div>
+              <div class="adj-new-total">${fmt(a.projectedTotalDays)}d total</div>
+            </div>
+          </div>`;
+      });
+      adjCard.classList.remove('hidden');
+    } else {
+      adjCard.classList.add('hidden');
+    }
+
+    // ─ Recommendation
+    document.getElementById('recommendation').textContent = summary.recommendation;
+  }
+
+  // ── Error helpers ──────────────────────────────────
+  function showError(msg) {
+    errorMsg.textContent = 'Error: ' + msg;
+    errorMsg.classList.remove('hidden');
+  }
+  function hideError() {
+    errorMsg.classList.add('hidden');
+  }
+
+  // ── Boot ───────────────────────────────────────────
+  loadTemplates();
+</script>
+</body>
+</html>

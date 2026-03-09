@@ -1,0 +1,50 @@
+{
+  "id": "rapid-prototype",
+  "name": "Rapid Prototype",
+  "description": "Fast-turnaround prototype for stakeholder alignment or early concept testing. Intentionally scoped: low fidelity is acceptable. Not a substitute for a full design sprint.",
+  "version": "1.0",
+  "group": "design",
+  "totalBaselineDays": 6,
+  "activities": [
+    {
+      "id": "rp-01",
+      "name": "Brief & Scope Alignment",
+      "category": "design",
+      "priority": "critical",
+      "baselineDays": 0.5,
+      "multiplier": 1.0
+    },
+    {
+      "id": "rp-02",
+      "name": "Reference & Inspiration Review",
+      "category": "design",
+      "priority": "medium",
+      "baselineDays": 0.5,
+      "multiplier": 1.0
+    },
+    {
+      "id": "rp-03",
+      "name": "Concept Sketches",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "rp-04",
+      "name": "Interactive Prototype Build",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 3,
+      "multiplier": 1.0
+    },
+    {
+      "id": "rp-05",
+      "name": "Review & Light Polish",
+      "category": "design",
+      "priority": "medium",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    }
+  ]
+}

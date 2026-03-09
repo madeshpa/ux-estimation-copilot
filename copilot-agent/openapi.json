@@ -1,0 +1,252 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "UX Estimation Engine",
+    "description": "Estimates UX sprint effort, detects compression, and generates scope adjustment options.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://YOUR_FUNCTION_APP.azurewebsites.net/api",
+      "description": "Replace with your Azure Function App URL after deployment"
+    }
+  ],
+  "paths": {
+    "/templates": {
+      "get": {
+        "operationId": "listTemplates",
+        "summary": "List all available UX estimation templates",
+        "description": "Returns all available templates with their names, descriptions, and baseline day totals.",
+        "responses": {
+          "200": {
+            "description": "List of templates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "templates": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/TemplateSummary" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estimate": {
+      "post": {
+        "operationId": "runEstimation",
+        "summary": "Estimate UX effort for a sprint",
+        "description": "Loads a template, calculates adjusted effort, detects sprint compression, and returns scope adjustment options and a negotiation summary.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/EstimateRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Full estimation result with compression analysis, adjustments, and formatted summary",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/EstimateResponse" }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/simulate": {
+      "post": {
+        "operationId": "simulateScenarios",
+        "summary": "Simulate estimation scenarios for a sprint",
+        "description": "Runs four scenarios — As-Is, Optimistic, Conservative, and Minimal Viable — and returns compression ratios for each.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SimulateRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Four scenarios with totals and risk levels",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SimulateResponse" }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TemplateSummary": {
+        "type": "object",
+        "properties": {
+          "id":                 { "type": "string", "example": "ux-feature-design" },
+          "name":               { "type": "string", "example": "UX Feature Design" },
+          "description":        { "type": "string" },
+          "totalBaselineDays":  { "type": "number", "example": 19 },
+          "activityCount":      { "type": "integer", "example": 9 }
+        }
+      },
+      "EstimateRequest": {
+        "type": "object",
+        "required": ["templateId", "availableSprintDays"],
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "description": "Template ID. Call /templates to see available options.",
+            "example": "ux-feature-design"
+          },
+          "availableSprintDays": {
+            "type": "number",
+            "description": "Working days available for UX in this sprint.",
+            "example": 10
+          },
+          "sprintName": {
+            "type": "string",
+            "description": "Optional sprint label for the output.",
+            "example": "Sprint 24"
+          },
+          "multiplierOverrides": {
+            "type": "object",
+            "description": "Optional map of activityId to multiplier. Overrides template defaults.",
+            "additionalProperties": { "type": "number" },
+            "example": { "ufd-07": 0.8 }
+          }
+        }
+      },
+      "EstimateResponse": {
+        "type": "object",
+        "properties": {
+          "template": { "$ref": "#/components/schemas/TemplateSummary" },
+          "estimate": {
+            "type": "object",
+            "properties": {
+              "totalDays": { "type": "number", "example": 19 },
+              "activities": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/ActivityResult" }
+              }
+            }
+          },
+          "compression": { "$ref": "#/components/schemas/CompressionResult" },
+          "adjustments": {
+            "type": "array",
+            "nullable": true,
+            "description": "Scope adjustment options. null when compression ratio is 1.2 or below.",
+            "items": { "$ref": "#/components/schemas/AdjustmentOption" }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "recommendation": { "type": "string" },
+              "generatedAt":    { "type": "string", "format": "date-time" }
+            }
+          },
+          "formatted": {
+            "type": "string",
+            "description": "Human-readable sprint planning summary ready to share with a PM."
+          }
+        }
+      },
+      "SimulateRequest": {
+        "type": "object",
+        "required": ["templateId", "availableSprintDays"],
+        "properties": {
+          "templateId":         { "type": "string", "example": "ux-feature-design" },
+          "availableSprintDays":{ "type": "number", "example": 10 },
+          "sprintName":         { "type": "string", "example": "Sprint 24" }
+        }
+      },
+      "SimulateResponse": {
+        "type": "object",
+        "properties": {
+          "templateId":          { "type": "string" },
+          "availableSprintDays": { "type": "number" },
+          "scenarios": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ScenarioSummary" }
+          }
+        }
+      },
+      "ScenarioSummary": {
+        "type": "object",
+        "properties": {
+          "name":             { "type": "string", "example": "As-Is" },
+          "description":      { "type": "string" },
+          "totalDays":        { "type": "number", "example": 19 },
+          "compressionRatio": { "type": "number", "example": 1.9 },
+          "riskLevel":        { "type": "string", "enum": ["healthy", "moderate", "severe"] },
+          "message":          { "type": "string" }
+        }
+      },
+      "ActivityResult": {
+        "type": "object",
+        "properties": {
+          "id":           { "type": "string" },
+          "name":         { "type": "string" },
+          "category":     { "type": "string", "enum": ["design", "research", "validation", "handoff"] },
+          "priority":     { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+          "baselineDays": { "type": "number" },
+          "multiplier":   { "type": "number" },
+          "adjustedDays": { "type": "number" }
+        }
+      },
+      "CompressionResult": {
+        "type": "object",
+        "properties": {
+          "compressionRatio":    { "type": "number", "example": 1.9 },
+          "riskLevel":           { "type": "string", "enum": ["healthy", "moderate", "severe"] },
+          "totalUXDays":         { "type": "number" },
+          "availableSprintDays": { "type": "number" },
+          "message":             { "type": "string" }
+        }
+      },
+      "AdjustmentOption": {
+        "type": "object",
+        "properties": {
+          "strategy":            { "type": "string", "example": "Phase Work into Next Sprint" },
+          "description":         { "type": "string" },
+          "daysRecovered":       { "type": "number" },
+          "projectedTotalDays":  { "type": "number" },
+          "compressionRatio":    { "type": "number" },
+          "resolvesSeverity":    { "type": "boolean" }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": { "type": "string" }
+        }
+      }
+    }
+  }
+}

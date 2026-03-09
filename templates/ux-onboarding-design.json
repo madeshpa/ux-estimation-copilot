@@ -1,0 +1,74 @@
+{
+  "id": "ux-onboarding-design",
+  "name": "Onboarding Flow Design",
+  "description": "Full design cycle for a new user onboarding experience. Covers first-run flows, empty states, tooltips, and progressive disclosure — from journey mapping through dev handoff.",
+  "version": "1.0",
+  "group": "design",
+  "totalBaselineDays": 19,
+  "activities": [
+    {
+      "id": "uod-01",
+      "name": "Discovery & Context Review",
+      "category": "design",
+      "priority": "critical",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uod-02",
+      "name": "User Journey Mapping",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 3,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uod-03",
+      "name": "First-Run Experience Design",
+      "category": "design",
+      "priority": "critical",
+      "baselineDays": 4,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uod-04",
+      "name": "Empty State & Error State Design",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uod-05",
+      "name": "Onboarding Prototype",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 3,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uod-06",
+      "name": "Lightweight Usability Check",
+      "category": "validation",
+      "priority": "medium",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uod-07",
+      "name": "Iteration & Visual Polish",
+      "category": "design",
+      "priority": "medium",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uod-08",
+      "name": "Dev Handoff & Annotations",
+      "category": "handoff",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    }
+  ]
+}

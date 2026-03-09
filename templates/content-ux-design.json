@@ -1,0 +1,66 @@
+{
+  "id": "content-ux-design",
+  "name": "Content UX Design",
+  "description": "UX design sprint focused on content-heavy surfaces: dashboards, reports, feeds, and data tables. Covers information hierarchy, layout, typography system, and responsive behavior.",
+  "version": "1.0",
+  "group": "design",
+  "totalBaselineDays": 17,
+  "activities": [
+    {
+      "id": "cud-01",
+      "name": "Content Audit & Inventory",
+      "category": "research",
+      "priority": "critical",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "cud-02",
+      "name": "Information Hierarchy Design",
+      "category": "design",
+      "priority": "critical",
+      "baselineDays": 3,
+      "multiplier": 1.0
+    },
+    {
+      "id": "cud-03",
+      "name": "Layout & Grid Exploration",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 3,
+      "multiplier": 1.0
+    },
+    {
+      "id": "cud-04",
+      "name": "Typography & Density System",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "cud-05",
+      "name": "Component-Level Design",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 4,
+      "multiplier": 1.0
+    },
+    {
+      "id": "cud-06",
+      "name": "Responsive & Adaptive Review",
+      "category": "validation",
+      "priority": "medium",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "cud-07",
+      "name": "Dev Handoff & Specs",
+      "category": "handoff",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    }
+  ]
+}

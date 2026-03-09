@@ -1,0 +1,74 @@
+{
+  "id": "design-system-component",
+  "name": "Design System Component",
+  "description": "Adds a net-new component to the design system. Covers pattern audit, component and variant design, accessibility spec, peer review, and usage documentation.",
+  "version": "1.0",
+  "group": "design",
+  "totalBaselineDays": 14,
+  "activities": [
+    {
+      "id": "dsc-01",
+      "name": "Component Scoping",
+      "category": "design",
+      "priority": "critical",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "dsc-02",
+      "name": "Audit Existing Patterns",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "dsc-03",
+      "name": "Component Design",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 5,
+      "multiplier": 1.0
+    },
+    {
+      "id": "dsc-04",
+      "name": "Variant & State Design",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "dsc-05",
+      "name": "Accessibility Specification",
+      "category": "validation",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "dsc-06",
+      "name": "Peer Review & Iteration",
+      "category": "design",
+      "priority": "medium",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "dsc-07",
+      "name": "Component Handoff",
+      "category": "handoff",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "dsc-08",
+      "name": "Usage Guidelines & Documentation",
+      "category": "handoff",
+      "priority": "medium",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    }
+  ]
+}

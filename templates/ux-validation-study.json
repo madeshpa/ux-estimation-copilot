@@ -1,0 +1,74 @@
+{
+  "id": "ux-validation-study",
+  "name": "UX Validation Study",
+  "description": "Moderated usability study to validate a design or concept. Covers planning, recruitment, pilot, sessions, synthesis, and stakeholder readout.",
+  "version": "1.0",
+  "group": "research",
+  "totalBaselineDays": 16,
+  "activities": [
+    {
+      "id": "uvs-01",
+      "name": "Research Planning",
+      "category": "research",
+      "priority": "critical",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uvs-02",
+      "name": "Participant Recruitment",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uvs-03",
+      "name": "Screener & Materials Preparation",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uvs-04",
+      "name": "Pilot Session",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uvs-05",
+      "name": "Moderated Research Sessions",
+      "category": "research",
+      "priority": "critical",
+      "baselineDays": 5,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uvs-06",
+      "name": "Data Analysis & Synthesis",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uvs-07",
+      "name": "Insights Report",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "uvs-08",
+      "name": "Stakeholder Readout",
+      "category": "research",
+      "priority": "medium",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    }
+  ]
+}

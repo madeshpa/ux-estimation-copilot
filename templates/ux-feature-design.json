@@ -1,0 +1,82 @@
+{
+  "id": "ux-feature-design",
+  "name": "UX Feature Design",
+  "description": "Full design cycle for a new product feature, from discovery through handoff. Covers user flows, wireframes, prototype, high-fidelity design, and developer handoff.",
+  "version": "1.0",
+  "group": "design",
+  "totalBaselineDays": 19,
+  "activities": [
+    {
+      "id": "ufd-01",
+      "name": "Discovery & Kick-off",
+      "category": "design",
+      "priority": "critical",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ufd-02",
+      "name": "Requirements Analysis",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ufd-03",
+      "name": "User Flow Mapping",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ufd-04",
+      "name": "Low-Fidelity Wireframes",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ufd-05",
+      "name": "Mid-Fidelity Prototype",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 3,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ufd-06",
+      "name": "Design Review & Iteration",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ufd-07",
+      "name": "High-Fidelity Design",
+      "category": "design",
+      "priority": "medium",
+      "baselineDays": 5,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ufd-08",
+      "name": "Accessibility Review",
+      "category": "validation",
+      "priority": "medium",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ufd-09",
+      "name": "Design Handoff & Redlines",
+      "category": "handoff",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    }
+  ]
+}

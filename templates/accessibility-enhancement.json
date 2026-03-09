@@ -1,0 +1,58 @@
+{
+  "id": "accessibility-enhancement",
+  "name": "Accessibility Enhancement",
+  "description": "Structured audit and remediation sprint for an existing feature or surface. Covers WCAG compliance review, design fixes, assistive technology re-testing, and documentation.",
+  "version": "1.0",
+  "group": "design",
+  "totalBaselineDays": 11,
+  "activities": [
+    {
+      "id": "ace-01",
+      "name": "Accessibility Audit",
+      "category": "validation",
+      "priority": "critical",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ace-02",
+      "name": "Issue Prioritization",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ace-03",
+      "name": "Design Remediation",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 4,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ace-04",
+      "name": "Implementation Review",
+      "category": "validation",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ace-05",
+      "name": "Re-test with Assistive Technology",
+      "category": "validation",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ace-06",
+      "name": "Accessibility Documentation Update",
+      "category": "handoff",
+      "priority": "medium",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    }
+  ]
+}

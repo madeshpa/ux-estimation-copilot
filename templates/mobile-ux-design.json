@@ -1,0 +1,74 @@
+{
+  "id": "mobile-ux-design",
+  "name": "Mobile UX Design",
+  "description": "Mobile-first UX design sprint. Covers platform conventions, touch interaction patterns, responsive wireframes, high-fidelity screens, and a mobile-specific developer handoff.",
+  "version": "1.0",
+  "group": "design",
+  "totalBaselineDays": 20,
+  "activities": [
+    {
+      "id": "mud-01",
+      "name": "Discovery & Platform Research",
+      "category": "design",
+      "priority": "critical",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "mud-02",
+      "name": "Information Architecture",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "mud-03",
+      "name": "Mobile Interaction Patterns",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 3,
+      "multiplier": 1.0
+    },
+    {
+      "id": "mud-04",
+      "name": "Responsive Wireframes",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 3,
+      "multiplier": 1.0
+    },
+    {
+      "id": "mud-05",
+      "name": "Touch Interaction Prototype",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 3,
+      "multiplier": 1.0
+    },
+    {
+      "id": "mud-06",
+      "name": "High-Fidelity Mobile Screens",
+      "category": "design",
+      "priority": "medium",
+      "baselineDays": 4,
+      "multiplier": 1.0
+    },
+    {
+      "id": "mud-07",
+      "name": "Accessibility & Touch Target Review",
+      "category": "validation",
+      "priority": "medium",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "mud-08",
+      "name": "Mobile Dev Handoff",
+      "category": "handoff",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    }
+  ]
+}

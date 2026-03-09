@@ -1,0 +1,66 @@
+{
+  "id": "survey-research",
+  "name": "Survey Research Study",
+  "description": "Quantitative and qualitative survey study. Covers hypothesis setting, survey design, pilot, distribution, mixed-methods analysis, and a stakeholder presentation.",
+  "version": "1.0",
+  "group": "research",
+  "totalBaselineDays": 11,
+  "activities": [
+    {
+      "id": "srv-01",
+      "name": "Research Questions & Hypotheses",
+      "category": "research",
+      "priority": "critical",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "srv-02",
+      "name": "Survey Design & Question Writing",
+      "category": "research",
+      "priority": "critical",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "srv-03",
+      "name": "Cognitive Pilot & Iteration",
+      "category": "validation",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "srv-04",
+      "name": "Distribution & Data Collection",
+      "category": "research",
+      "priority": "medium",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "srv-05",
+      "name": "Quantitative Analysis",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "srv-06",
+      "name": "Qualitative Analysis (Open-Ends)",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "srv-07",
+      "name": "Report & Presentation",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    }
+  ]
+}

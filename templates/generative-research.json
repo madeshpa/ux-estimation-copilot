@@ -1,0 +1,82 @@
+{
+  "id": "generative-research",
+  "name": "Generative Research Study",
+  "description": "Exploratory research to understand user needs, behaviours, and mental models before design begins. Covers in-depth interviews, observation, affinity clustering, and opportunity mapping.",
+  "version": "1.0",
+  "group": "research",
+  "totalBaselineDays": 21,
+  "activities": [
+    {
+      "id": "gr-01",
+      "name": "Research Scoping & Questions",
+      "category": "research",
+      "priority": "critical",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "gr-02",
+      "name": "Participant Recruitment",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 3,
+      "multiplier": 1.0
+    },
+    {
+      "id": "gr-03",
+      "name": "Discussion Guide & Materials",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "gr-04",
+      "name": "Pilot Interview",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "gr-05",
+      "name": "In-Depth Interviews (5–7 sessions)",
+      "category": "research",
+      "priority": "critical",
+      "baselineDays": 5,
+      "multiplier": 1.0
+    },
+    {
+      "id": "gr-06",
+      "name": "Observation & Field Notes",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "gr-07",
+      "name": "Affinity Clustering",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "gr-08",
+      "name": "Opportunity Mapping",
+      "category": "research",
+      "priority": "medium",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "gr-09",
+      "name": "Research Report",
+      "category": "research",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    }
+  ]
+}

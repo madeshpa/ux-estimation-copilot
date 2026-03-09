@@ -1,0 +1,58 @@
+{
+  "id": "interaction-refinement",
+  "name": "Interaction Refinement",
+  "description": "Refines micro-interactions, transitions, and motion behaviour on an existing design. Assumes screens are already designed; this sprint polishes the feel and responsiveness.",
+  "version": "1.0",
+  "group": "design",
+  "totalBaselineDays": 8.5,
+  "activities": [
+    {
+      "id": "ir-01",
+      "name": "Interaction Audit",
+      "category": "design",
+      "priority": "critical",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ir-02",
+      "name": "Motion Principles Reference",
+      "category": "design",
+      "priority": "medium",
+      "baselineDays": 0.5,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ir-03",
+      "name": "Micro-interaction Design",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ir-04",
+      "name": "State & Transition Design",
+      "category": "design",
+      "priority": "high",
+      "baselineDays": 2,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ir-05",
+      "name": "Motion Prototype",
+      "category": "design",
+      "priority": "medium",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    },
+    {
+      "id": "ir-06",
+      "name": "Design QA & Handoff",
+      "category": "handoff",
+      "priority": "high",
+      "baselineDays": 1,
+      "multiplier": 1.0
+    }
+  ]
+}
